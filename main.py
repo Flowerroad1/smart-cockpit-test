@@ -6,6 +6,7 @@ from app import can, monitor, serial, report
 from app.can import CanManager
 from app.logger.logger_manager import LoggerManager
 from app.monitor.log_monitor import LogMonitor
+from app.socket import SocketClient, SocketServer
 
 
 def main() -> None:
@@ -18,7 +19,7 @@ def main() -> None:
     # Demonstrate static error scanning
     log_scanner = LogMonitor()
     if log_scanner.has_errors():
-        print("✓ Static scan detected errors in system.log")
+        print("[OK] Static scan detected errors in system.log")
     else:
         print("No errors detected in static scan.")
 
@@ -36,7 +37,7 @@ def main() -> None:
     print("\nDemonstrating CAN bus simulation...")
     can_mgr = CanManager()
 
-    print(f"✓ Supported signals: {can_mgr.get_supported_signals()}")
+    print(f"[OK] Supported signals: {can_mgr.get_supported_signals()}")
 
     can_mgr.send_message("Door Open")
     can_mgr.send_message("AC ON")
@@ -48,7 +49,22 @@ def main() -> None:
         if msg:
             print(f"  - {msg.name}: 0x{msg.can_id:X}")
 
-    print("\n✓ Smart Cockpit Test platform initialized.")
+    # Demonstrate TCP socket communication
+    print("\nDemonstrating socket communication...")
+    socket_server = SocketServer()
+    socket_client = SocketClient()
+
+    try:
+        socket_server.start()
+        socket_client.connect()
+        ack = socket_client.send_message("cockpit_status:ready")
+        print(f"Socket response: {ack}")
+        print(f"Server received: {socket_server.received_messages}")
+    finally:
+        socket_client.close()
+        socket_server.stop()
+
+    print("\n[OK] Smart Cockpit Test platform initialized.")
 
 
 if __name__ == "__main__":

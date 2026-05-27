@@ -1,0 +1,8 @@
+2026-05-28 02:00:42,337 - INFO - Socket server started on 127.0.0.1:54187
+2026-05-28 02:00:42,338 - INFO - Socket client connected: ('127.0.0.1', 54188)
+2026-05-28 02:00:42,349 - INFO - Socket client connected to 127.0.0.1:54187
+2026-05-28 02:00:42,349 - INFO - Socket client sent message: ping
+2026-05-28 02:00:42,349 - INFO - Socket server received message: ping
+2026-05-28 02:00:42,350 - INFO - Socket client received response: ACK
+2026-05-28 02:00:42,350 - INFO - Socket client closed
+2026-05-28 02:00:42,350 - INFO - Socket server stopped

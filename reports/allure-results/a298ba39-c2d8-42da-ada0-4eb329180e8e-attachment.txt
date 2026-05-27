@@ -1,6 +1,0 @@
-2026-05-28 01:27:31,302 - INFO - CAN message sent: Door Open (ID: 0x100)
-2026-05-28 01:27:31,302 - INFO - CAN message sent: AC ON (ID: 0x200)
-2026-05-28 01:27:31,302 - INFO - CAN message sent: Volume UP (ID: 0x300)
-2026-05-28 01:27:31,303 - INFO - CAN message received: Door Open (ID: 0x100)
-2026-05-28 01:27:31,303 - INFO - CAN message received: AC ON (ID: 0x200)
-2026-05-28 01:27:31,303 - INFO - CAN message received: Volume UP (ID: 0x300)

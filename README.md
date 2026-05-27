@@ -8,6 +8,7 @@
   - `can/` - CAN 总线相关逻辑
   - `logger/` - 日志功能
   - `monitor/` - 监控与健康检查
+  - `socket/` - TCP 车机通信模拟
   - `serial/` - 串口通信
   - `report/` - 报表与结果生成
 - `tests/` - 测试代码
@@ -101,4 +102,42 @@ allure serve reports/allure-results
 
 ```bash
 allure generate reports/allure-results -o reports/allure-report --clean
+```
+
+## 第六阶段：Socket 车机通信模拟系统
+
+- `app/socket/socket_server.py` - TCP 服务端通信模拟
+  - 默认监听 `127.0.0.1:5001`
+  - `start()` - 启动后台服务线程
+  - `stop()` - 停止服务并退出后台线程
+  - 接收客户端消息并保存到 `received_messages`
+  - 收到消息后返回 `ACK`
+  - 使用项目 logger 记录启动、连接、收发和异常日志
+- `app/socket/socket_client.py` - TCP 客户端通信模拟
+  - `connect()` - 连接服务端
+  - `send_message(message)` - 发送消息并接收 `ACK`
+  - `close()` - 关闭客户端连接
+- `tests/test_socket.py` - Socket 通信自动化测试，使用随机端口避免端口冲突
+- `main.py` - 演示发送 `cockpit_status:ready` 并打印 ACK 通信结果
+
+### 运行命令
+
+启动智能座舱测试平台演示：
+
+```bash
+python main.py
+```
+
+### 测试命令
+
+运行全部测试，并生成 Allure 原始结果和 pytest HTML 报告：
+
+```bash
+pytest
+```
+
+仅运行 Socket 通信测试：
+
+```bash
+pytest tests/test_socket.py
 ```

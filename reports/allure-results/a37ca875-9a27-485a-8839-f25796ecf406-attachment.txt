@@ -1,0 +1,2 @@
+2026-05-28 02:00:40,126 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 02:00:40,126 - INFO - CAN message received: Door Open (ID: 0x100)
