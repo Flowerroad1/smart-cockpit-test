@@ -28,20 +28,12 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run pytest and generate HTML report
-        run: pytest
+        run: pytest --html=reports/html/report.html --self-contained-html
 
-      - name: Ensure log artifact exists
-        if: always()
-        run: |
-          mkdir -p logs
-          touch logs/system.log
-
-      - name: Upload test artifacts
+      - name: Upload pytest HTML report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: smart-cockpit-test-report
-          path: |
-            reports/html/report.html
-            logs/system.log
+          name: pytest-html-report
+          path: reports/html/report.html
           if-no-files-found: warn
