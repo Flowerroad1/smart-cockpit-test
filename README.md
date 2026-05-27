@@ -141,3 +141,23 @@ pytest
 ```bash
 pytest tests/test_socket.py
 ```
+
+## 第七阶段：GitHub Actions CI 自动化流水线
+
+- `.github/workflows/ci.yml` - GitHub Actions CI 配置
+- push 到 `master` 或 pull request 到 `master` 时自动触发
+- 使用 `ubuntu-latest` 和 Python `3.11`
+- 自动执行依赖安装与 `pytest`
+- 自动生成 HTML 测试报告：`reports/html/report.html`
+- 自动上传测试产物：
+  - `reports/html/report.html`
+  - `logs/system.log`
+- 如果 `logs/system.log` 不存在，CI 会自动创建空日志文件，不影响流水线结果
+
+### 查看 Actions 结果
+
+1. 打开 GitHub 仓库页面
+2. 点击顶部 `Actions`
+3. 选择 `Smart Cockpit CI`
+4. 打开对应运行记录查看 pytest 结果
+5. 在页面底部 `Artifacts` 下载 `smart-cockpit-test-report`

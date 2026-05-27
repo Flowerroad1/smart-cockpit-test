@@ -1,8 +1,0 @@
-2026-05-28 02:00:42,331 - INFO - Socket server started on 127.0.0.1:54185
-2026-05-28 02:00:42,332 - INFO - Socket client connected to 127.0.0.1:54185
-2026-05-28 02:00:42,332 - INFO - Socket client connected: ('127.0.0.1', 54186)
-2026-05-28 02:00:42,332 - INFO - Socket server received message: cockpit_status:ready
-2026-05-28 02:00:42,332 - INFO - Socket client sent message: cockpit_status:ready
-2026-05-28 02:00:42,332 - INFO - Socket client received response: ACK
-2026-05-28 02:00:42,333 - INFO - Socket client closed
-2026-05-28 02:00:42,333 - INFO - Socket server stopped
