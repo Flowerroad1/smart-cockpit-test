@@ -1,0 +1,112 @@
+2026-05-28 00:30:27,795 - INFO - System Boot Success
+2026-05-28 00:30:27,796 - WARNING - Camera Delay Warning
+2026-05-28 00:30:27,796 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:30:53,659 - INFO - System Boot Success
+2026-05-28 00:30:53,660 - WARNING - Camera Delay Warning
+2026-05-28 00:30:53,660 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:38:06,767 - INFO - System Boot Success
+2026-05-28 00:38:06,767 - WARNING - Camera Delay Warning
+2026-05-28 00:38:06,768 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:38:33,997 - INFO - System Boot Success
+2026-05-28 00:38:33,997 - WARNING - Camera Delay Warning
+2026-05-28 00:38:33,998 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:39:11,499 - INFO - System Boot Success
+2026-05-28 00:39:11,500 - WARNING - Camera Delay Warning
+2026-05-28 00:39:11,501 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:40:27,417 - INFO - System Boot Success
+2026-05-28 00:40:27,417 - WARNING - Camera Delay Warning
+2026-05-28 00:40:27,417 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:40:56,484 - INFO - System Boot Success
+2026-05-28 00:40:56,484 - WARNING - Camera Delay Warning
+2026-05-28 00:40:56,484 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:46:51,852 - INFO - System Boot Success
+2026-05-28 00:46:51,852 - WARNING - Camera Delay Warning
+2026-05-28 00:46:51,853 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:50:43,820 - INFO - System Boot Success
+2026-05-28 00:50:43,820 - WARNING - Camera Delay Warning
+2026-05-28 00:50:43,820 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:52:55,439 - INFO - System Boot Success
+2026-05-28 00:52:55,439 - WARNING - Camera Delay Warning
+2026-05-28 00:52:55,439 - ERROR - Bluetooth Crash Detected
+2026-05-28 00:57:51,525 - INFO - System Boot Success
+2026-05-28 00:57:51,526 - WARNING - Camera Delay Warning
+2026-05-28 00:57:51,526 - ERROR - Bluetooth Crash Detected
+2026-05-28 01:00:25,922 - INFO - System Boot Success
+2026-05-28 01:00:25,922 - WARNING - Camera Delay Warning
+2026-05-28 01:00:25,923 - ERROR - Bluetooth Crash Detected
+2026-05-28 01:00:28,937 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:00:28,937 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:00:28,938 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:00:28,938 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:00:28,938 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:00:28,938 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 01:01:03,965 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:01:03,965 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:01:03,966 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:01:03,966 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:01:03,966 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:01:03,966 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 01:01:03,966 - ERROR - Send failed - Unknown signal: Invalid Signal
+2026-05-28 01:03:31,438 - INFO - System Boot Success
+2026-05-28 01:03:31,438 - WARNING - Camera Delay Warning
+2026-05-28 01:03:31,439 - ERROR - Bluetooth Crash Detected
+2026-05-28 01:03:34,455 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:03:34,457 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:03:34,457 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:03:34,458 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:03:34,459 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:03:34,460 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 01:03:35,132 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:03:35,132 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:03:35,134 - ERROR - Send failed - Unknown signal: Invalid Signal
+2026-05-28 01:03:36,139 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:03:36,139 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:03:36,139 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:03:36,139 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:03:36,139 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:03:36,139 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 01:23:34,156 - INFO - System Boot Success
+2026-05-28 01:23:34,157 - WARNING - Camera Delay Warning
+2026-05-28 01:23:34,157 - ERROR - Bluetooth Crash Detected
+2026-05-28 01:23:37,172 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:23:37,173 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:23:37,173 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:23:37,173 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:23:37,173 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:23:37,174 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 01:24:19,410 - INFO - System Boot Success
+2026-05-28 01:24:19,411 - WARNING - Camera Delay Warning
+2026-05-28 01:24:19,411 - ERROR - Bluetooth Crash Detected
+2026-05-28 01:24:22,424 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:24:22,425 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:24:22,425 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:24:22,426 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:24:22,426 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:24:22,426 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 01:25:53,855 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:25:53,855 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:25:53,860 - ERROR - Send failed - Unknown signal: Invalid Signal
+2026-05-28 01:25:54,881 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:25:54,881 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:25:54,881 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:25:54,881 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:25:54,881 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:25:54,882 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 01:27:26,248 - INFO - System Boot Success
+2026-05-28 01:27:26,248 - WARNING - Camera Delay Warning
+2026-05-28 01:27:26,248 - ERROR - Bluetooth Crash Detected
+2026-05-28 01:27:29,262 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:27:29,263 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:27:29,264 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:27:29,264 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:27:29,264 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:27:29,264 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 01:27:30,280 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:27:30,280 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:27:30,284 - ERROR - Send failed - Unknown signal: Invalid Signal
+2026-05-28 01:27:31,302 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 01:27:31,302 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 01:27:31,302 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 01:27:31,303 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 01:27:31,303 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 01:27:31,303 - INFO - CAN message received: Volume UP (ID: 0x300)

@@ -1,0 +1,104 @@
+# smart-cockpit-test
+
+智能座舱自动化测试平台骨架。
+
+## 目录结构
+
+- `app/` - 核心应用包
+  - `can/` - CAN 总线相关逻辑
+  - `logger/` - 日志功能
+  - `monitor/` - 监控与健康检查
+  - `serial/` - 串口通信
+  - `report/` - 报表与结果生成
+- `tests/` - 测试代码
+- `configs/` - 配置文件
+- `logs/` - 日志输出目录
+- `reports/` - 测试报告目录
+
+## 说明
+
+- `main.py` - 应用程序入口
+- `requirements.txt` - 项目依赖清单
+- `pytest.ini` - Pytest 配置
+- `README.md` - 项目说明
+
+## 第二阶段：日志异常监控系统
+
+- `app/monitor/log_monitor.py` - 日志扫描与异常关键词检测
+- `tests/test_monitor.py` - 针对 `LogMonitor` 的自动化测试
+- `main.py` - 增加 `LogMonitor` 示例调用，输出是否检测到日志错误
+
+## 第三阶段：实时日志监控系统
+
+- `app/monitor/log_monitor.py` - 升级为支持线程的实时监控
+  - `start_monitoring()` - 启动后台监控线程
+  - `stop_monitoring()` - 优雅停止监控线程
+  - 每秒扫描一次日志文件
+  - 检测到错误时输出 `[ALERT]` 报警日志
+  - 避免重复报警同一行日志
+- `tests/test_monitor.py` - 增加实时监控相关的单元测试
+- `main.py` - 演示实时监控的使用方式
+
+## 第四阶段：CAN 总线模拟系统
+
+- `app/can/can_manager.py` - CAN 总线队列模拟
+  - `CanManager` 类：支持发送/接收 CAN 消息
+  - `CanSignal` 数据类：定义 CAN 信号（can_id, name, data）
+  - 3 个车载信号：Door Open、AC ON、Volume UP
+  - `send_message()` - 发送信号消息
+  - `receive_message()` - 接收信号消息
+  - `get_supported_signals()` - 获取支持的信号列表
+  - 发送/接收时自动写入日志
+- `tests/test_can.py` - CAN 管理器的单元测试
+- `main.py` - 演示 CAN 总线模拟的使用
+
+## 第五阶段：自动化测试报告系统
+
+- 集成 `allure-pytest`，测试结果默认输出到 `reports/allure-results/`
+- 集成 `pytest-html`，HTML 报告默认输出到 `reports/html/report.html`
+- `tests/` 下测试用例增加 Allure 注解，CAN 测试包含 `feature`、`story`、`severity`
+- `pytest.ini` 统一管理测试路径、Allure 结果目录和 HTML 报告生成配置
+
+### Allure 安装方法
+
+1. 安装 Python 依赖：
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. 安装 Allure 命令行工具：
+
+   - Windows 推荐使用 Scoop：
+
+     ```powershell
+     scoop install allure
+     ```
+
+   - macOS 推荐使用 Homebrew：
+
+     ```bash
+     brew install allure
+     ```
+
+   - 也可以从 Allure 官方发布页下载并配置到系统 `PATH`。
+
+### 生成报告命令
+
+运行全部测试并生成 Allure 原始结果和 pytest HTML 报告：
+
+```bash
+pytest
+```
+
+生成并打开 Allure 可视化报告：
+
+```bash
+allure serve reports/allure-results
+```
+
+生成静态 Allure 报告：
+
+```bash
+allure generate reports/allure-results -o reports/allure-report --clean
+```

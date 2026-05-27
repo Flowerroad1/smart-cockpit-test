@@ -1,0 +1,4 @@
+# Dependencies for smart cockpit automated testing platform
+pytest>=8.0
+allure-pytest>=2.13
+pytest-html>=4.1
