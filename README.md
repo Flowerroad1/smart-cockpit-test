@@ -281,6 +281,41 @@ http://127.0.0.1:8000/docs
 pytest tests/test_api.py
 ```
 
+## 第14阶段：Web 可视化监控平台
+
+- `requirements.txt` 增加 `streamlit` 和 `requests`
+- `app/dashboard/dashboard.py` - Streamlit Web Dashboard
+- Dashboard 功能：
+  - 显示 API 健康状态
+  - 显示 ECU 当前状态
+  - 设置 ECU 信号
+  - 注入 ECU 故障
+  - 清除 ECU 故障
+  - 触发测试执行
+  - 显示 API 返回结果
+  - 显示测试报告路径：`reports/html/report.html`
+- Dashboard 通过 HTTP 调用 FastAPI 服务
+- 如果 API 未启动，页面会显示友好提示
+- `tests/test_dashboard.py` 验证 Dashboard 文件和必要函数存在，不强制启动 Streamlit
+
+### 启动 API
+
+```bash
+uvicorn app.api.server:app --reload
+```
+
+### 启动 Dashboard
+
+```bash
+streamlit run app/dashboard/dashboard.py
+```
+
+### Dashboard 地址
+
+```text
+http://localhost:8501
+```
+
 ## 第11阶段：DBC 协议解析系统
 
 - `requirements.txt` 增加 `cantools`
