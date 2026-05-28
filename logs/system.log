@@ -421,3 +421,57 @@
 2026-05-28 18:29:22,297 - INFO - Virtual CAN message sent: Door Open (ID: 0x100)
 2026-05-28 18:29:22,298 - INFO - Virtual CAN message received: ID 0x100, data [1, 0, 0, 0]
 2026-05-28 18:29:22,305 - ERROR - Virtual CAN error - Unknown signal: Invalid Signal
+2026-05-28 18:42:56,005 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 18:42:56,005 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 18:42:56,010 - ERROR - Send failed - Unknown signal: Invalid Signal
+2026-05-28 18:42:57,021 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 18:42:57,021 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 18:42:57,021 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 18:42:57,021 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 18:42:57,021 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 18:42:57,021 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 18:42:57,032 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 18:42:57,036 - ERROR - DBC error - file not found: dbc\missing.dbc
+2026-05-28 18:42:57,044 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 18:42:57,051 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 18:42:57,051 - INFO - DBC Message encoded: DoorStatus -> [1, 0, 0, 0, 0, 0, 0, 0]
+2026-05-28 18:42:57,051 - INFO - DBC Message decoded: 0x100 -> {'DoorOpen': 1}
+2026-05-28 18:42:57,056 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 18:42:57,056 - INFO - DBC Message encoded: ACStatus -> [1, 24, 0, 0, 0, 0, 0, 0]
+2026-05-28 18:42:57,056 - INFO - DBC Message decoded: 0x200 -> {'ACOn': 1, 'Temperature': 24}
+2026-05-28 18:42:57,062 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 18:42:57,062 - INFO - DBC Message encoded: AudioStatus -> [60, 0, 0, 0, 0, 0, 0, 0]
+2026-05-28 18:42:57,062 - INFO - DBC Message decoded: 0x300 -> {'Volume': 60}
+2026-05-28 18:42:57,071 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 18:42:57,072 - ERROR - DBC error - message not found: MissingStatus
+2026-05-28 18:42:57,077 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 18:42:57,078 - ERROR - DBC error - CAN ID not found: 0x999
+2026-05-28 18:42:58,276 - INFO - Socket server started on 127.0.0.1:65397
+2026-05-28 18:42:58,277 - INFO - Socket client connected to 127.0.0.1:65397
+2026-05-28 18:42:58,277 - INFO - Socket client connected: ('127.0.0.1', 65398)
+2026-05-28 18:42:58,277 - INFO - Socket client sent message: cockpit_status:ready
+2026-05-28 18:42:58,278 - INFO - Socket server received message: cockpit_status:ready
+2026-05-28 18:42:58,278 - INFO - Socket client received response: ACK
+2026-05-28 18:42:58,278 - INFO - Socket client closed
+2026-05-28 18:42:58,278 - INFO - Socket server stopped
+2026-05-28 18:42:58,284 - INFO - Socket server started on 127.0.0.1:65399
+2026-05-28 18:42:58,284 - INFO - Socket client connected to 127.0.0.1:65399
+2026-05-28 18:42:58,284 - INFO - Socket client connected: ('127.0.0.1', 65400)
+2026-05-28 18:42:58,284 - INFO - Socket client sent message: cockpit_status:ready
+2026-05-28 18:42:58,285 - INFO - Socket server received message: cockpit_status:ready
+2026-05-28 18:42:58,285 - INFO - Socket client received response: ACK
+2026-05-28 18:42:58,286 - INFO - Socket client closed
+2026-05-28 18:42:58,286 - INFO - Socket server stopped
+2026-05-28 18:42:58,292 - INFO - Socket server started on 127.0.0.1:65401
+2026-05-28 18:42:58,294 - INFO - Socket client connected: ('127.0.0.1', 65402)
+2026-05-28 18:42:58,311 - INFO - Socket client connected to 127.0.0.1:65401
+2026-05-28 18:42:58,311 - INFO - Socket server received message: ping
+2026-05-28 18:42:58,311 - INFO - Socket client sent message: ping
+2026-05-28 18:42:58,311 - INFO - Socket client received response: ACK
+2026-05-28 18:42:58,312 - INFO - Socket client closed
+2026-05-28 18:42:58,312 - INFO - Socket server stopped
+2026-05-28 18:42:58,320 - INFO - Socket server started on 127.0.0.1:65403
+2026-05-28 18:42:58,320 - INFO - Socket server stopped
+2026-05-28 18:42:58,335 - INFO - Virtual CAN message sent: Door Open (ID: 0x100)
+2026-05-28 18:42:58,336 - INFO - Virtual CAN message received: ID 0x100, data [1, 0, 0, 0]
+2026-05-28 18:42:58,340 - ERROR - Virtual CAN error - Unknown signal: Invalid Signal

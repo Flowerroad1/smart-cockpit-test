@@ -3,7 +3,7 @@
 import time
 
 from app import can, monitor, serial, report
-from app.can import CanManager, VirtualCanManager
+from app.can import CanManager, DbcManager, VirtualCanManager
 from app.logger.logger_manager import LoggerManager
 from app.monitor.log_monitor import LogMonitor
 from app.socket import SocketClient, SocketServer
@@ -63,6 +63,17 @@ def main() -> None:
             )
     finally:
         virtual_can_mgr.shutdown()
+
+    # Demonstrate DBC encode/decode
+    print("\nDemonstrating DBC protocol parsing...")
+    dbc_mgr = DbcManager()
+    door_payload = dbc_mgr.encode_message("DoorStatus", {"DoorOpen": 1})
+    door_decoded = dbc_mgr.decode_message(0x100, door_payload)
+    print(f"  - DoorStatus: {door_decoded}")
+
+    ac_payload = dbc_mgr.encode_message("ACStatus", {"ACOn": 1, "Temperature": 24})
+    ac_decoded = dbc_mgr.decode_message(0x200, ac_payload)
+    print(f"  - ACStatus: {ac_decoded}")
 
     # Demonstrate TCP socket communication
     print("\nDemonstrating socket communication...")

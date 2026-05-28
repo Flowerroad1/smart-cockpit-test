@@ -248,3 +248,31 @@ pytest tests/test_virtual_can.py
 ```bash
 pytest --html=reports/html/report.html --self-contained-html
 ```
+
+## 第11阶段：DBC 协议解析系统
+
+- `requirements.txt` 增加 `cantools`
+- `dbc/smart_cockpit.dbc` 定义智能座舱 DBC 协议
+- `app/can/dbc_manager.py` - 基于 cantools 的 DBC 加载、编码和解码管理器
+- 支持 3 条 DBC 报文：
+  - `DoorStatus`：CAN ID `0x100`，信号 `DoorOpen`，取值 `0/1`
+  - `ACStatus`：CAN ID `0x200`，信号 `ACOn` 取值 `0/1`，`Temperature` 取值 `16-30`
+  - `AudioStatus`：CAN ID `0x300`，信号 `Volume`，取值 `0-100`
+- `DbcManager` 提供 `get_message_names()`、`encode_message()`、`decode_message()`、`get_message_by_frame_id()`
+- `main.py` 增加 DBC 演示：编码/解码 `DoorStatus` 和 `ACStatus`
+- `tests/test_dbc.py` 覆盖 DBC 加载、报文查询、三类报文 encode/decode 和异常场景
+
+### 运行 DBC 测试
+
+```bash
+pytest tests/test_dbc.py
+```
+
+### Docker / docker-compose 验证
+
+```bash
+docker build -t smart-cockpit-test .
+docker run --rm smart-cockpit-test
+docker compose build
+docker compose up
+```
