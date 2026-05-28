@@ -161,3 +161,36 @@ pytest tests/test_socket.py
 3. 选择 `Smart Cockpit CI`
 4. 打开对应运行记录查看 pytest 结果
 5. 在页面底部 `Artifacts` 下载 `smart-cockpit-test-report`
+
+## 第八阶段：Docker 容器化部署
+
+- `Dockerfile` - 基于 `python:3.11-slim` 构建测试运行镜像
+- `.dockerignore` - 排除虚拟环境、缓存、日志、报告和 Git 元数据
+- 容器启动时自动创建 `reports/html` 和 `logs` 目录
+- 默认运行 pytest 并生成自包含 HTML 测试报告：`reports/html/report.html`
+
+### Docker 构建命令
+
+```bash
+docker build -t smart-cockpit-test .
+```
+
+### Docker 运行命令
+
+```bash
+docker run --rm smart-cockpit-test
+```
+
+### 导出 HTML 报告
+
+将容器内的 `reports/html` 挂载到本机目录，运行完成后可直接查看生成的 HTML 报告：
+
+```bash
+docker run --rm -v "%cd%/reports/html:/app/reports/html" smart-cockpit-test
+```
+
+Linux 或 macOS 可使用：
+
+```bash
+docker run --rm -v "$(pwd)/reports/html:/app/reports/html" smart-cockpit-test
+```
