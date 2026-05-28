@@ -821,3 +821,89 @@
 2026-05-28 19:36:32,263 - INFO - Virtual CAN message sent: Door Open (ID: 0x100)
 2026-05-28 19:36:32,263 - INFO - Virtual CAN message received: ID 0x100, data [1, 0, 0, 0]
 2026-05-28 19:36:32,268 - ERROR - Virtual CAN error - Unknown signal: Invalid Signal
+2026-05-28 19:54:15,218 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:16,597 - INFO - ECU fault injected: DoorECU -> timeout
+2026-05-28 19:54:16,612 - INFO - ECU fault injected: DoorECU -> timeout
+2026-05-28 19:54:16,620 - INFO - ECU fault cleared: DoorECU
+2026-05-28 19:54:16,644 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 19:54:16,644 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 19:54:16,649 - ERROR - Send failed - Unknown signal: Invalid Signal
+2026-05-28 19:54:17,663 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 19:54:17,663 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 19:54:17,663 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 19:54:17,663 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 19:54:17,663 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 19:54:17,663 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 19:54:17,685 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,690 - ERROR - DBC error - file not found: dbc\missing.dbc
+2026-05-28 19:54:17,696 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,702 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,702 - INFO - DBC Message encoded: DoorStatus -> [1, 0, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,702 - INFO - DBC Message decoded: 0x100 -> {'DoorOpen': 1}
+2026-05-28 19:54:17,707 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,707 - INFO - DBC Message encoded: ACStatus -> [1, 24, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,707 - INFO - DBC Message decoded: 0x200 -> {'ACOn': 1, 'Temperature': 24}
+2026-05-28 19:54:17,714 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,714 - INFO - DBC Message encoded: AudioStatus -> [60, 0, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,715 - INFO - DBC Message decoded: 0x300 -> {'Volume': 60}
+2026-05-28 19:54:17,719 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,719 - ERROR - DBC error - message not found: MissingStatus
+2026-05-28 19:54:17,725 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,726 - ERROR - DBC error - CAN ID not found: 0x999
+2026-05-28 19:54:17,733 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,742 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,750 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,751 - INFO - DBC Message encoded: DoorStatus -> [0, 0, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,751 - INFO - ECU started
+2026-05-28 19:54:17,751 - INFO - ECU message sent: DoorECU -> DoorStatus
+2026-05-28 19:54:17,751 - INFO - DBC Message encoded: ACStatus -> [0, 22, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,751 - INFO - ECU message sent: ACECU -> ACStatus
+2026-05-28 19:54:17,751 - INFO - DBC Message encoded: AudioStatus -> [20, 0, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,752 - INFO - ECU message sent: AudioECU -> AudioStatus
+2026-05-28 19:54:17,813 - INFO - DBC Message encoded: DoorStatus -> [0, 0, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,814 - INFO - ECU message sent: DoorECU -> DoorStatus
+2026-05-28 19:54:17,814 - INFO - DBC Message encoded: ACStatus -> [0, 22, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,814 - INFO - ECU message sent: ACECU -> ACStatus
+2026-05-28 19:54:17,814 - INFO - DBC Message encoded: AudioStatus -> [20, 0, 0, 0, 0, 0, 0, 0]
+2026-05-28 19:54:17,814 - INFO - ECU message sent: AudioECU -> AudioStatus
+2026-05-28 19:54:17,852 - INFO - ECU stopped
+2026-05-28 19:54:17,861 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,861 - INFO - ECU fault injected: DoorECU -> timeout
+2026-05-28 19:54:17,869 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,869 - INFO - ECU fault injected: ACECU -> invalid_data
+2026-05-28 19:54:17,877 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,878 - INFO - ECU fault injected: AudioECU -> offline
+2026-05-28 19:54:17,892 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,892 - INFO - ECU fault injected: DoorECU -> timeout
+2026-05-28 19:54:17,892 - INFO - ECU fault cleared: DoorECU
+2026-05-28 19:54:17,901 - INFO - DBC loaded: dbc\smart_cockpit.dbc
+2026-05-28 19:54:17,901 - INFO - ECU fault injected: AudioECU -> offline
+2026-05-28 19:54:19,098 - INFO - Socket server started on 127.0.0.1:51748
+2026-05-28 19:54:19,099 - INFO - Socket client connected: ('127.0.0.1', 51749)
+2026-05-28 19:54:19,120 - INFO - Socket client connected to 127.0.0.1:51748
+2026-05-28 19:54:19,121 - INFO - Socket server received message: cockpit_status:ready
+2026-05-28 19:54:19,121 - INFO - Socket client sent message: cockpit_status:ready
+2026-05-28 19:54:19,121 - INFO - Socket client received response: ACK
+2026-05-28 19:54:19,122 - INFO - Socket client closed
+2026-05-28 19:54:19,122 - INFO - Socket server stopped
+2026-05-28 19:54:19,129 - INFO - Socket server started on 127.0.0.1:51750
+2026-05-28 19:54:19,130 - INFO - Socket client connected: ('127.0.0.1', 51751)
+2026-05-28 19:54:19,151 - INFO - Socket client connected to 127.0.0.1:51750
+2026-05-28 19:54:19,151 - INFO - Socket client sent message: cockpit_status:ready
+2026-05-28 19:54:19,151 - INFO - Socket server received message: cockpit_status:ready
+2026-05-28 19:54:19,151 - INFO - Socket client received response: ACK
+2026-05-28 19:54:19,152 - INFO - Socket client closed
+2026-05-28 19:54:19,152 - INFO - Socket server stopped
+2026-05-28 19:54:19,158 - INFO - Socket server started on 127.0.0.1:51752
+2026-05-28 19:54:19,159 - INFO - Socket client connected to 127.0.0.1:51752
+2026-05-28 19:54:19,159 - INFO - Socket client connected: ('127.0.0.1', 51753)
+2026-05-28 19:54:19,159 - INFO - Socket client sent message: ping
+2026-05-28 19:54:19,159 - INFO - Socket server received message: ping
+2026-05-28 19:54:19,159 - INFO - Socket client received response: ACK
+2026-05-28 19:54:19,160 - INFO - Socket client closed
+2026-05-28 19:54:19,160 - INFO - Socket server stopped
+2026-05-28 19:54:19,165 - INFO - Socket server started on 127.0.0.1:51754
+2026-05-28 19:54:19,166 - INFO - Socket server stopped
+2026-05-28 19:54:19,181 - INFO - Virtual CAN message sent: Door Open (ID: 0x100)
+2026-05-28 19:54:19,181 - INFO - Virtual CAN message received: ID 0x100, data [1, 0, 0, 0]
+2026-05-28 19:54:19,187 - ERROR - Virtual CAN error - Unknown signal: Invalid Signal

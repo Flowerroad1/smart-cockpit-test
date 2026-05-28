@@ -316,6 +316,26 @@ streamlit run app/dashboard/dashboard.py
 http://localhost:8501
 ```
 
+## 第15阶段：Jenkins Pipeline 支持
+
+- `Jenkinsfile` - Jenkins declarative pipeline 配置文件
+- 当前阶段不要求本地安装 Jenkins
+- Pipeline 基本流程：
+  - `Checkout`：拉取仓库代码
+  - `Setup Python`：在 Linux Jenkins Agent 上创建 `.venv` 并升级 pip
+  - `Install Dependencies`：安装 `requirements.txt`
+  - `Run Tests`：执行 `pytest --html=reports/html/report.html --self-contained-html`
+  - `Archive Reports`：归档 `reports/html/report.html` 和 `logs/system.log`
+- 如果 `logs/system.log` 不存在，流水线会自动创建空文件，不会导致归档阶段失败
+
+### 查看 HTML 测试报告
+
+Jenkins 构建完成后，在构建详情页面打开 `Artifacts`，下载或查看：
+
+```text
+reports/html/report.html
+```
+
 ## 第11阶段：DBC 协议解析系统
 
 - `requirements.txt` 增加 `cantools`
