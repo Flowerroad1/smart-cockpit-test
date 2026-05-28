@@ -3,7 +3,7 @@
 import time
 
 from app import can, monitor, serial, report
-from app.can import CanManager, DbcManager, VirtualCanManager
+from app.can import CanManager, DbcManager, EcuSimulator, VirtualCanManager
 from app.logger.logger_manager import LoggerManager
 from app.monitor.log_monitor import LogMonitor
 from app.socket import SocketClient, SocketServer
@@ -74,6 +74,19 @@ def main() -> None:
     ac_payload = dbc_mgr.encode_message("ACStatus", {"ACOn": 1, "Temperature": 24})
     ac_decoded = dbc_mgr.decode_message(0x200, ac_payload)
     print(f"  - ACStatus: {ac_decoded}")
+
+    # Demonstrate ECU simulator
+    print("\nDemonstrating ECU simulator...")
+    ecu_simulator = EcuSimulator()
+    try:
+        ecu_simulator.start()
+        ecu_simulator.set_signal("DoorECU", "DoorOpen", 1)
+        ecu_simulator.set_signal("ACECU", "Temperature", 24)
+        ecu_simulator.inject_fault("DoorECU", "timeout")
+        ecu_simulator.clear_fault("DoorECU")
+        print(f"  - ECU status: {ecu_simulator.get_status()}")
+    finally:
+        ecu_simulator.stop()
 
     # Demonstrate TCP socket communication
     print("\nDemonstrating socket communication...")

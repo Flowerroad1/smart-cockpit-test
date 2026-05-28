@@ -276,3 +276,29 @@ docker run --rm smart-cockpit-test
 docker compose build
 docker compose up
 ```
+
+## 第12阶段：ECU 模拟器
+
+- `app/can/ecu_simulator.py` - 基于 `VirtualCanManager` 和 `DbcManager` 的 ECU 模拟器
+- 支持 3 个 ECU：
+  - `DoorECU`：周期发送 `DoorStatus`
+  - `ACECU`：周期发送 `ACStatus`
+  - `AudioECU`：周期发送 `AudioStatus`
+- 默认周期为 1 秒，使用后台线程周期发送 DBC 编码后的 CAN 报文
+- 使用 `threading.Event` 实现优雅停止
+- 支持信号读写：`set_signal()`、`get_signal()`
+- 支持故障注入和清除：`timeout`、`invalid_data`、`offline`
+- 支持 `get_status()` 查询 ECU 当前状态
+- `main.py` 增加 ECU 模拟演示：启动 ECU、修改 `DoorOpen` 和 `Temperature`、注入并清除故障、停止 ECU
+
+### 运行 ECU 模拟器测试
+
+```bash
+pytest tests/test_ecu_simulator.py
+```
+
+### 运行全部测试
+
+```bash
+pytest --html=reports/html/report.html --self-contained-html
+```
