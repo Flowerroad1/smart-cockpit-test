@@ -224,6 +224,64 @@ docker compose up
 reports/html/report.html
 ```
 
+## 第16阶段：Linux 自动化部署
+
+- `deploy/run_tests.sh` - 创建 `reports/html` 和 `logs` 目录，并运行 pytest 生成 HTML 报告
+- `deploy/start_api.sh` - 启动 FastAPI 服务
+- `deploy/start_dashboard.sh` - 启动 Streamlit Dashboard
+- `deploy/smart-cockpit-test.service` - systemd 服务示例，默认启动 API
+- 不影响 Windows 本地运行、GitHub Actions、Jenkins、Docker 或 docker-compose
+
+### Linux 部署步骤
+
+```bash
+cd /opt/smart-cockpit-test
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+chmod +x deploy/*.sh
+```
+
+### 运行测试脚本
+
+```bash
+./deploy/run_tests.sh
+```
+
+### 启动 API
+
+```bash
+./deploy/start_api.sh
+```
+
+API 地址：
+
+```text
+http://<server-ip>:8000/docs
+```
+
+### 启动 Dashboard
+
+```bash
+./deploy/start_dashboard.sh
+```
+
+Dashboard 地址：
+
+```text
+http://<server-ip>:8501
+```
+
+### systemd 服务安装说明
+
+```bash
+sudo cp deploy/smart-cockpit-test.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable smart-cockpit-test
+sudo systemctl start smart-cockpit-test
+sudo systemctl status smart-cockpit-test
+```
+
 ## 第10阶段：真实 CAN 协议能力升级
 
 - `requirements.txt` 增加 `python-can`

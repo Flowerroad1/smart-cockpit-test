@@ -1,0 +1,12 @@
+[Unit]
+Description=Smart Cockpit Test FastAPI Service
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/smart-cockpit-test
+ExecStart=/opt/smart-cockpit-test/deploy/start_api.sh
+Restart=always
+User=smartcockpit
+
+[Install]
+WantedBy=multi-user.target
