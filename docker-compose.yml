@@ -1,0 +1,9 @@
+services:
+  smart-cockpit-test:
+    build: .
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    command: pytest --html=reports/html/report.html --self-contained-html

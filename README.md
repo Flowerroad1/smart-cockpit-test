@@ -194,3 +194,32 @@ Linux 或 macOS 可使用：
 ```bash
 docker run --rm -v "$(pwd)/reports/html:/app/reports/html" smart-cockpit-test
 ```
+
+## 第九阶段：docker-compose 多服务部署
+
+- `docker-compose.yml` - 定义 `smart-cockpit-test` 服务
+- 使用当前目录构建镜像，并复用现有 `Dockerfile`
+- 挂载本地 `./reports` 到容器 `/app/reports`
+- 挂载本地 `./logs` 到容器 `/app/logs`
+- 设置环境变量 `PYTHONUNBUFFERED=1`
+- 默认运行 pytest 并生成 HTML 报告：`reports/html/report.html`
+
+### docker compose build
+
+```bash
+docker compose build
+```
+
+### docker compose up
+
+```bash
+docker compose up
+```
+
+### 查看 HTML 报告
+
+运行完成后，在本地打开：
+
+```bash
+reports/html/report.html
+```

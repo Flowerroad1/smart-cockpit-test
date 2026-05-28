@@ -348,3 +348,38 @@
 2026-05-28 02:08:51,249 - INFO - Socket server stopped
 2026-05-28 02:08:51,254 - INFO - Socket server started on 127.0.0.1:55885
 2026-05-28 02:08:51,254 - INFO - Socket server stopped
+2026-05-28 10:15:49,079 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 10:15:49,079 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 10:15:49,090 - ERROR - Send failed - Unknown signal: Invalid Signal
+2026-05-28 10:15:50,110 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 10:15:50,110 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 10:15:50,111 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 10:15:50,111 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 10:15:50,112 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 10:15:50,112 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 10:15:51,392 - INFO - Socket server started on 127.0.0.1:38173
+2026-05-28 10:15:51,393 - INFO - Socket client connected to 127.0.0.1:38173
+2026-05-28 10:15:51,394 - INFO - Socket client connected: ('127.0.0.1', 47076)
+2026-05-28 10:15:51,394 - INFO - Socket client sent message: cockpit_status:ready
+2026-05-28 10:15:51,395 - INFO - Socket server received message: cockpit_status:ready
+2026-05-28 10:15:51,395 - INFO - Socket client received response: ACK
+2026-05-28 10:15:51,396 - INFO - Socket client closed
+2026-05-28 10:15:51,596 - INFO - Socket server stopped
+2026-05-28 10:15:51,609 - INFO - Socket server started on 127.0.0.1:39555
+2026-05-28 10:15:51,610 - INFO - Socket client connected to 127.0.0.1:39555
+2026-05-28 10:15:51,611 - INFO - Socket client connected: ('127.0.0.1', 50576)
+2026-05-28 10:15:51,611 - INFO - Socket client sent message: cockpit_status:ready
+2026-05-28 10:15:51,612 - INFO - Socket server received message: cockpit_status:ready
+2026-05-28 10:15:51,613 - INFO - Socket client received response: ACK
+2026-05-28 10:15:51,613 - INFO - Socket client closed
+2026-05-28 10:15:51,813 - INFO - Socket server stopped
+2026-05-28 10:15:51,825 - INFO - Socket server started on 127.0.0.1:42015
+2026-05-28 10:15:51,826 - INFO - Socket client connected to 127.0.0.1:42015
+2026-05-28 10:15:51,826 - INFO - Socket client connected: ('127.0.0.1', 53850)
+2026-05-28 10:15:51,827 - INFO - Socket client sent message: ping
+2026-05-28 10:15:51,827 - INFO - Socket server received message: ping
+2026-05-28 10:15:51,828 - INFO - Socket client received response: ACK
+2026-05-28 10:15:51,828 - INFO - Socket client closed
+2026-05-28 10:15:52,028 - INFO - Socket server stopped
+2026-05-28 10:15:52,040 - INFO - Socket server started on 127.0.0.1:38245
+2026-05-28 10:15:52,240 - INFO - Socket server stopped
