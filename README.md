@@ -249,6 +249,38 @@ pytest tests/test_virtual_can.py
 pytest --html=reports/html/report.html --self-contained-html
 ```
 
+## 第13阶段：FastAPI REST API 测试平台
+
+- `app/api/server.py` - FastAPI REST API 服务入口
+- 使用已有 `EcuSimulator` 提供 ECU 平台化控制能力
+- 支持接口：
+  - `GET /health`
+  - `GET /ecu/status`
+  - `POST /ecu/signal`
+  - `POST /ecu/fault`
+  - `POST /ecu/fault/clear`
+  - `POST /test/run`
+- 使用 Pydantic 定义 ECU 信号设置、故障注入和故障清除请求模型
+- `tests/test_api.py` 使用 `fastapi.testclient` 覆盖全部接口
+
+### API 启动命令
+
+```bash
+uvicorn app.api.server:app --reload
+```
+
+### Swagger 文档地址
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### API 测试命令
+
+```bash
+pytest tests/test_api.py
+```
+
 ## 第11阶段：DBC 协议解析系统
 
 - `requirements.txt` 增加 `cantools`

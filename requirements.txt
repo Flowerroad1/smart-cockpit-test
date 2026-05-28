@@ -4,3 +4,6 @@ allure-pytest>=2.13
 pytest-html>=4.1
 python-can
 cantools
+fastapi
+uvicorn
+httpx
