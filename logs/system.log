@@ -383,3 +383,41 @@
 2026-05-28 10:15:52,028 - INFO - Socket server stopped
 2026-05-28 10:15:52,040 - INFO - Socket server started on 127.0.0.1:38245
 2026-05-28 10:15:52,240 - INFO - Socket server stopped
+2026-05-28 18:29:19,976 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 18:29:19,976 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 18:29:19,981 - ERROR - Send failed - Unknown signal: Invalid Signal
+2026-05-28 18:29:21,000 - INFO - CAN message sent: Door Open (ID: 0x100)
+2026-05-28 18:29:21,000 - INFO - CAN message sent: AC ON (ID: 0x200)
+2026-05-28 18:29:21,000 - INFO - CAN message sent: Volume UP (ID: 0x300)
+2026-05-28 18:29:21,000 - INFO - CAN message received: Door Open (ID: 0x100)
+2026-05-28 18:29:21,000 - INFO - CAN message received: AC ON (ID: 0x200)
+2026-05-28 18:29:21,001 - INFO - CAN message received: Volume UP (ID: 0x300)
+2026-05-28 18:29:22,208 - INFO - Socket server started on 127.0.0.1:62458
+2026-05-28 18:29:22,209 - INFO - Socket client connected to 127.0.0.1:62458
+2026-05-28 18:29:22,209 - INFO - Socket client connected: ('127.0.0.1', 62459)
+2026-05-28 18:29:22,210 - INFO - Socket client sent message: cockpit_status:ready
+2026-05-28 18:29:22,210 - INFO - Socket server received message: cockpit_status:ready
+2026-05-28 18:29:22,210 - INFO - Socket client received response: ACK
+2026-05-28 18:29:22,211 - INFO - Socket client closed
+2026-05-28 18:29:22,211 - INFO - Socket server stopped
+2026-05-28 18:29:22,216 - INFO - Socket server started on 127.0.0.1:62460
+2026-05-28 18:29:22,217 - INFO - Socket client connected: ('127.0.0.1', 62461)
+2026-05-28 18:29:22,242 - INFO - Socket client connected to 127.0.0.1:62460
+2026-05-28 18:29:22,242 - INFO - Socket client sent message: cockpit_status:ready
+2026-05-28 18:29:22,242 - INFO - Socket server received message: cockpit_status:ready
+2026-05-28 18:29:22,243 - INFO - Socket client received response: ACK
+2026-05-28 18:29:22,243 - INFO - Socket client closed
+2026-05-28 18:29:22,243 - INFO - Socket server stopped
+2026-05-28 18:29:22,250 - INFO - Socket server started on 127.0.0.1:62463
+2026-05-28 18:29:22,251 - INFO - Socket client connected: ('127.0.0.1', 62464)
+2026-05-28 18:29:22,273 - INFO - Socket client connected to 127.0.0.1:62463
+2026-05-28 18:29:22,273 - INFO - Socket client sent message: ping
+2026-05-28 18:29:22,273 - INFO - Socket server received message: ping
+2026-05-28 18:29:22,273 - INFO - Socket client received response: ACK
+2026-05-28 18:29:22,274 - INFO - Socket client closed
+2026-05-28 18:29:22,274 - INFO - Socket server stopped
+2026-05-28 18:29:22,279 - INFO - Socket server started on 127.0.0.1:62465
+2026-05-28 18:29:22,280 - INFO - Socket server stopped
+2026-05-28 18:29:22,297 - INFO - Virtual CAN message sent: Door Open (ID: 0x100)
+2026-05-28 18:29:22,298 - INFO - Virtual CAN message received: ID 0x100, data [1, 0, 0, 0]
+2026-05-28 18:29:22,305 - ERROR - Virtual CAN error - Unknown signal: Invalid Signal

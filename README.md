@@ -223,3 +223,28 @@ docker compose up
 ```bash
 reports/html/report.html
 ```
+
+## 第10阶段：真实 CAN 协议能力升级
+
+- `requirements.txt` 增加 `python-can`
+- `app/can/virtual_can_manager.py` - 基于 python-can virtual interface 的虚拟 CAN 总线管理器
+- 使用 `can.interface.Bus(interface="virtual", channel="smart_cockpit")`
+- 支持 3 个真实风格 CAN 信号：
+  - `Door Open`：`0x100`，数据 `[0x01, 0x00, 0x00, 0x00]`
+  - `AC ON`：`0x200`，数据 `[0x01, 0x18, 0x00, 0x00]`
+  - `Volume UP`：`0x300`，数据 `[0x01, 0x00, 0x00, 0x00]`
+- 提供 `get_supported_signals()`、`build_message()`、`send_message()`、`receive_message()`、`shutdown()` 方法
+- `tests/test_virtual_can.py` 覆盖信号查询、消息构建、收发、未知信号异常和接收超时
+- `main.py` 增加 virtual CAN 演示，原有 `app/can/can_manager.py` 队列模拟保留
+
+### 运行 virtual CAN 测试
+
+```bash
+pytest tests/test_virtual_can.py
+```
+
+### 运行全部测试并生成 HTML 报告
+
+```bash
+pytest --html=reports/html/report.html --self-contained-html
+```

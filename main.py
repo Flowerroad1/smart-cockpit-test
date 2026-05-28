@@ -3,7 +3,7 @@
 import time
 
 from app import can, monitor, serial, report
-from app.can import CanManager
+from app.can import CanManager, VirtualCanManager
 from app.logger.logger_manager import LoggerManager
 from app.monitor.log_monitor import LogMonitor
 from app.socket import SocketClient, SocketServer
@@ -48,6 +48,21 @@ def main() -> None:
         msg = can_mgr.receive_message()
         if msg:
             print(f"  - {msg.name}: 0x{msg.can_id:X}")
+
+    # Demonstrate python-can virtual CAN bus
+    print("\nDemonstrating virtual CAN bus...")
+    virtual_can_mgr = VirtualCanManager()
+    try:
+        print(f"[OK] Virtual CAN supported signals: {virtual_can_mgr.get_supported_signals()}")
+        sent_msg = virtual_can_mgr.send_message("Door Open")
+        received_msg = virtual_can_mgr.receive_message(timeout=1.0)
+        if received_msg:
+            print(
+                "  - Sent/received virtual CAN: "
+                f"0x{sent_msg.arbitration_id:X} {list(received_msg.data)}"
+            )
+    finally:
+        virtual_can_mgr.shutdown()
 
     # Demonstrate TCP socket communication
     print("\nDemonstrating socket communication...")
