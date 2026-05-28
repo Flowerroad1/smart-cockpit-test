@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, CollectorRegistry, generate_latest
 from pydantic import BaseModel
 
 from app.can.ecu_simulator import EcuSimulator
@@ -12,6 +13,28 @@ from app.can.ecu_simulator import EcuSimulator
 
 app = FastAPI(title="Smart Cockpit Test API")
 ecu_simulator = EcuSimulator()
+metrics_registry = CollectorRegistry()
+
+api_requests_total = Counter(
+    "smart_cockpit_api_requests_total",
+    "Total number of Smart Cockpit API requests.",
+    registry=metrics_registry,
+)
+test_run_total = Counter(
+    "smart_cockpit_test_run_total",
+    "Total number of Smart Cockpit test run triggers.",
+    registry=metrics_registry,
+)
+ecu_count = Gauge(
+    "smart_cockpit_ecu_count",
+    "Current number of simulated ECUs.",
+    registry=metrics_registry,
+)
+fault_count = Gauge(
+    "smart_cockpit_fault_count",
+    "Current number of ECUs with injected faults.",
+    registry=metrics_registry,
+)
 
 
 class SignalRequest(BaseModel):
@@ -33,6 +56,21 @@ class ClearFaultRequest(BaseModel):
     """Request body for clearing an ECU fault."""
 
     ecu_name: str
+
+
+@app.middleware("http")
+async def count_api_request(request: Request, call_next: Any) -> Response:
+    """Count each API request for Prometheus metrics."""
+    api_requests_total.inc()
+    return await call_next(request)
+
+
+def refresh_dynamic_metrics() -> None:
+    """Refresh metrics derived from current ECU simulator state."""
+    status = ecu_simulator.get_status()
+    ecus = status["ecus"]
+    ecu_count.set(len(ecus))
+    fault_count.set(sum(1 for ecu in ecus.values() if ecu["fault"] is not None))
 
 
 @app.get("/health")
@@ -92,4 +130,15 @@ def clear_ecu_fault(request: ClearFaultRequest) -> dict[str, str]:
 @app.post("/test/run")
 def run_test() -> dict[str, str]:
     """Trigger test execution placeholder."""
+    test_run_total.inc()
     return {"status": "started", "message": "test execution triggered"}
+
+
+@app.get("/metrics")
+def metrics() -> Response:
+    """Return Prometheus metrics."""
+    refresh_dynamic_metrics()
+    return Response(
+        content=generate_latest(metrics_registry),
+        media_type=CONTENT_TYPE_LATEST,
+    )

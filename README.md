@@ -282,6 +282,34 @@ sudo systemctl start smart-cockpit-test
 sudo systemctl status smart-cockpit-test
 ```
 
+## 第17阶段：Prometheus 监控指标系统
+
+- `requirements.txt` 增加 `prometheus-client`
+- FastAPI 新增 `GET /metrics` 接口，返回 Prometheus 文本格式指标
+- Prometheus metrics 可用于监控 API 请求量、ECU 数量、故障数量和测试触发次数
+- 当前指标包括：
+  - `smart_cockpit_api_requests_total`
+  - `smart_cockpit_ecu_count`
+  - `smart_cockpit_fault_count`
+  - `smart_cockpit_test_run_total`
+- 每次访问 API 都会增加 request counter
+- 调用 `/test/run` 会增加 test counter
+- `smart_cockpit_fault_count` 会根据当前 ECU fault 状态动态计算
+
+### metrics 地址
+
+启动 FastAPI 后访问：
+
+```text
+http://127.0.0.1:8000/metrics
+```
+
+也可以使用 curl：
+
+```bash
+curl http://127.0.0.1:8000/metrics
+```
+
 ## 第10阶段：真实 CAN 协议能力升级
 
 - `requirements.txt` 增加 `python-can`
