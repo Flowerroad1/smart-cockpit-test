@@ -335,6 +335,76 @@ pytest tests/test_virtual_can.py
 pytest --html=reports/html/report.html --self-contained-html
 ```
 
+## 第18阶段：Prometheus + Grafana 企业监控栈
+
+- `monitoring/prometheus.yml` 定义 Prometheus 抓取配置
+- Prometheus 每 5 秒抓取一次 FastAPI metrics
+- 监控目标为本机 FastAPI 服务：`host.docker.internal:8000`
+- `docker-compose.yml` 新增 `prometheus` 和 `grafana` 服务，原有 `smart-cockpit-test` 服务保持不变
+
+### 启动 FastAPI
+
+```bash
+uvicorn app.api.server:app --reload
+```
+
+FastAPI Swagger 地址：
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+Metrics 地址：
+
+```text
+http://127.0.0.1:8000/metrics
+```
+
+### 启动 Prometheus + Grafana
+
+```bash
+docker compose up prometheus grafana
+```
+
+Prometheus 地址：
+
+```text
+http://localhost:9090
+```
+
+Grafana 地址：
+
+```text
+http://localhost:3000
+```
+
+Grafana 默认账号：
+
+```text
+admin
+```
+
+Grafana 默认密码：
+
+```text
+admin
+```
+
+### Grafana 添加 Prometheus datasource
+
+在 Grafana 中添加 Prometheus 数据源，URL 填写：
+
+```text
+http://prometheus:9090
+```
+
+### 示例 metrics
+
+- `smart_cockpit_api_requests_total`
+- `smart_cockpit_ecu_count`
+- `smart_cockpit_fault_count`
+- `smart_cockpit_test_run_total`
+
 ## 第13阶段：FastAPI REST API 测试平台
 
 - `app/api/server.py` - FastAPI REST API 服务入口

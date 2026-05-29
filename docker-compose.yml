@@ -7,3 +7,15 @@ services:
       - ./reports:/app/reports
       - ./logs:/app/logs
     command: pytest --html=reports/html/report.html --self-contained-html
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
